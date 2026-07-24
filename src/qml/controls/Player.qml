@@ -224,6 +224,14 @@ MpvPlayer {
             root.focus = false;
             root.forceActiveFocus();
 
+            /* Fork: the mouse forward button (BTN_EXTRA) starts OCR */
+            if (event.button === Qt.ForwardButton)
+            {
+                root.startOcrMode();
+                event.accepted = true;
+                return;
+            }
+
             definitionPopup.clearResults();
             OcrController.releaseFrame();
             event.accepted = false;
