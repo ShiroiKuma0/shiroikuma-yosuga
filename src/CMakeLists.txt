@@ -141,6 +141,7 @@ target_link_libraries(
     PRIVATE audiofiles
     PRIVATE audioplayer
     PRIVATE clipboard
+    PRIVATE jamishare
     PRIVATE coloredimageprovider
     PRIVATE definition
     PRIVATE dictionary
