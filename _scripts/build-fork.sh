@@ -2,7 +2,10 @@
 # Canonical fork build for shiroikuma-yosuga (白い熊 縁, Memento fork).
 # Builds the GNU/Linux amd64 .deb into ~/tmp/ and bumps BUILD_NUMBER.
 #
-# Output: ~/tmp/shiroikuma-yosuga_<upstream CMake VERSION>+<BUILD_NUMBER, zero-padded to 3>_amd64.deb
+# Output: ~/tmp/shiroikuma-yosuga_<version>_amd64.deb, where <version> is
+#   <upstream CMake VERSION>+<base commit date>.<HH-MM>.g<8-char base sha>+<BUILD_NUMBER, padded to 3>
+# The pin names the upstream commit that custom is rebased on (git merge-base HEAD master),
+# with its committer time in UTC. An existing artefact is never overwritten.
 set -euo pipefail
 
 REPO="$(cd "$(dirname "$0")/.." && pwd)"
@@ -15,8 +18,15 @@ N="$(sed -nE 's/^BUILD_NUMBER=([0-9]+)$/\1/p' fork.properties)"
 # Counter is zero-padded to three digits (+032) so file lists sort in build order;
 # fork.properties keeps the plain integer (a padded one would read as octal below).
 NPAD="$(printf '%03d' "$N")"
-FORKVER="${VER}+${NPAD}"
+# Commit pin: the upstream commit our work sits on.
+BASE="$(git merge-base HEAD master)"
+[[ -n "$BASE" ]] || { echo "ERROR: no merge base of HEAD and master" >&2; exit 1; }
+PIN="$(TZ=UTC git show -s --date=format-local:'%Y-%m-%d.%H-%M' --format=%cd "$BASE").g$(git rev-parse --short=8 "$BASE")"
+# Everything after "<VERSION>+": shown on the About page through MEMENTO_BUILD_NUMBER.
+SUFFIX="${PIN}+${NPAD}"
+FORKVER="${VER}+${SUFFIX}"
 OUT="$HOME/tmp/${PKG}_${FORKVER}_amd64.deb"
+[[ ! -e "$OUT" ]] || { echo "ERROR: $OUT exists already - a build never overwrites an older artefact" >&2; exit 1; }
 
 BUILD=build/fork
 
@@ -27,7 +37,7 @@ cmake -S . -B "$BUILD" -G Ninja \
     -DMEMENTO_RELEASE_BUILD=ON \
     -DMEMENTO_QAPPLICATION=ON \
     -DMEMENTO_OCR_SUPPORT=ON \
-    -DMEMENTO_BUILD_NUMBER="$NPAD" \
+    -DMEMENTO_BUILD_NUMBER="$SUFFIX" \
     -DCMAKE_INSTALL_PREFIX=/usr
 cmake --build "$BUILD" -j"$(nproc)"
 
