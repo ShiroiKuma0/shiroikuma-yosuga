@@ -94,7 +94,8 @@ Page {
                             }
                             textRole: "text"
                             valueRole: "value"
-                            currentValue: MementoSettings.interfaceTheme
+                            /* Fork: currentValue is read-only before Qt 6.10; sync the index instead */
+                            Component.onCompleted: currentIndex = indexOfValue(MementoSettings.interfaceTheme)
                             onActivated: MementoSettings.interfaceTheme = currentValue
                         }
                     }

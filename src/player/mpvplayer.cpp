@@ -617,7 +617,7 @@ void MpvPlayer::handleMpvEvent(mpv_event *event)
         if (state() != nullptr)
         {
             mpv_node node;
-            if (::mpv_get_property(m_mpv, "track-list", MPV_FORMAT_NODE, &node) >= 0)
+            if (::mpv_get_property(handle(), "track-list", MPV_FORMAT_NODE, &node) >= 0)
             {
                 state()->setTracks(&node);
                 ::mpv_free_node_contents(&node);

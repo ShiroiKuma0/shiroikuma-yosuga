@@ -1234,465 +1234,481 @@
 <context>
     <name>InterfacePage</name>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="66"/>
+        <location filename="../qml/options/InterfacePage.qml" line="65"/>
+        <location filename="../qml/options/InterfacePage.qml" line="76"/>
         <source>Theme</source>
         <translation>テーマ</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="76"/>
+        <location filename="../qml/options/InterfacePage.qml" line="83"/>
+        <source>System</source>
+        <translation>システム</translation>
+    </message>
+    <message>
+        <location filename="../qml/options/InterfacePage.qml" line="87"/>
+        <source>Dark</source>
+        <translation>ダーク</translation>
+    </message>
+    <message>
+        <location filename="../qml/options/InterfacePage.qml" line="91"/>
+        <source>Light</source>
+        <translation>ライト</translation>
+    </message>
+    <message>
+        <location filename="../qml/options/InterfacePage.qml" line="108"/>
         <source>Use system icons</source>
         <translation>システムのアイコンを使う</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="92"/>
+        <location filename="../qml/options/InterfacePage.qml" line="124"/>
         <source>Subtitle</source>
         <translation>字幕</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="102"/>
+        <location filename="../qml/options/InterfacePage.qml" line="134"/>
         <source>Font</source>
         <translation>フォント</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="111"/>
+        <location filename="../qml/options/InterfacePage.qml" line="143"/>
         <source>Select Subtitle Font</source>
         <translation>字幕のフォントを選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="125"/>
-        <location filename="../qml/options/InterfacePage.qml" line="451"/>
-        <location filename="../qml/options/InterfacePage.qml" line="568"/>
-        <location filename="../qml/options/InterfacePage.qml" line="685"/>
-        <location filename="../qml/options/InterfacePage.qml" line="802"/>
-        <location filename="../qml/options/InterfacePage.qml" line="919"/>
-        <location filename="../qml/options/InterfacePage.qml" line="1036"/>
-        <location filename="../qml/options/InterfacePage.qml" line="1587"/>
-        <location filename="../qml/options/InterfacePage.qml" line="1652"/>
+        <location filename="../qml/options/InterfacePage.qml" line="157"/>
+        <location filename="../qml/options/InterfacePage.qml" line="483"/>
+        <location filename="../qml/options/InterfacePage.qml" line="600"/>
+        <location filename="../qml/options/InterfacePage.qml" line="717"/>
+        <location filename="../qml/options/InterfacePage.qml" line="834"/>
+        <location filename="../qml/options/InterfacePage.qml" line="951"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1068"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1619"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1684"/>
         <source>Bold</source>
         <translation>太字</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="146"/>
-        <location filename="../qml/options/InterfacePage.qml" line="472"/>
-        <location filename="../qml/options/InterfacePage.qml" line="589"/>
-        <location filename="../qml/options/InterfacePage.qml" line="706"/>
-        <location filename="../qml/options/InterfacePage.qml" line="823"/>
-        <location filename="../qml/options/InterfacePage.qml" line="940"/>
-        <location filename="../qml/options/InterfacePage.qml" line="1057"/>
-        <location filename="../qml/options/InterfacePage.qml" line="1608"/>
-        <location filename="../qml/options/InterfacePage.qml" line="1673"/>
+        <location filename="../qml/options/InterfacePage.qml" line="178"/>
+        <location filename="../qml/options/InterfacePage.qml" line="504"/>
+        <location filename="../qml/options/InterfacePage.qml" line="621"/>
+        <location filename="../qml/options/InterfacePage.qml" line="738"/>
+        <location filename="../qml/options/InterfacePage.qml" line="855"/>
+        <location filename="../qml/options/InterfacePage.qml" line="972"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1089"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1640"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1705"/>
         <source>Italics</source>
         <translation>斜体</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="167"/>
+        <location filename="../qml/options/InterfacePage.qml" line="199"/>
         <source>Line spacing</source>
         <translation>行間</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="173"/>
-        <location filename="../qml/options/InterfacePage.qml" line="265"/>
+        <location filename="../qml/options/InterfacePage.qml" line="205"/>
+        <location filename="../qml/options/InterfacePage.qml" line="297"/>
         <source>Pixels</source>
         <translation>ピクセル</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="187"/>
+        <location filename="../qml/options/InterfacePage.qml" line="219"/>
         <source>Line height as a percentage of window height</source>
         <translation>行の高さ(ウィンドウの高さに対する割合)</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="196"/>
-        <location filename="../qml/options/InterfacePage.qml" line="219"/>
-        <location filename="../qml/options/InterfacePage.qml" line="242"/>
+        <location filename="../qml/options/InterfacePage.qml" line="228"/>
+        <location filename="../qml/options/InterfacePage.qml" line="251"/>
+        <location filename="../qml/options/InterfacePage.qml" line="274"/>
         <source>Percent</source>
         <translation>パーセント</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="210"/>
+        <location filename="../qml/options/InterfacePage.qml" line="242"/>
         <source>Bottom offset as a percentage of window height</source>
         <translation>下端からの位置(ウィンドウの高さに対する割合)</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="233"/>
+        <location filename="../qml/options/InterfacePage.qml" line="265"/>
         <source>Secondary subtitle top offset as a percentage of window height</source>
         <translation>第 2 字幕の上端からの位置(ウィンドウの高さに対する割合)</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="256"/>
+        <location filename="../qml/options/InterfacePage.qml" line="288"/>
         <source>Stroke size</source>
         <translation>縁取りの太さ</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="279"/>
-        <location filename="../qml/options/InterfacePage.qml" line="1722"/>
+        <location filename="../qml/options/InterfacePage.qml" line="311"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1754"/>
         <source>Text color</source>
         <translation>文字色</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="292"/>
+        <location filename="../qml/options/InterfacePage.qml" line="324"/>
         <source>Select Subtitle Text Color</source>
         <translation>字幕の文字色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="307"/>
-        <location filename="../qml/options/InterfacePage.qml" line="1694"/>
+        <location filename="../qml/options/InterfacePage.qml" line="339"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1726"/>
         <source>Background color</source>
         <translation>背景色</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="320"/>
+        <location filename="../qml/options/InterfacePage.qml" line="352"/>
         <source>Select Subtitle Background Color</source>
         <translation>字幕の背景色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="335"/>
+        <location filename="../qml/options/InterfacePage.qml" line="367"/>
         <source>Stroke color</source>
         <translation>縁取りの色</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="348"/>
+        <location filename="../qml/options/InterfacePage.qml" line="380"/>
         <source>Select Subtitle Stroke Color</source>
         <translation>字幕の縁取りの色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="365"/>
+        <location filename="../qml/options/InterfacePage.qml" line="397"/>
         <source>Target furigana to subtitle size ratio</source>
         <translation>字幕に対する振り仮名の大きさの比率</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="374"/>
+        <location filename="../qml/options/InterfacePage.qml" line="406"/>
         <source>Ratio</source>
         <translation>比率</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="418"/>
-        <location filename="../qml/options/InterfacePage.qml" line="1362"/>
+        <location filename="../qml/options/InterfacePage.qml" line="450"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1394"/>
         <source>Search</source>
         <translation>検索</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="428"/>
+        <location filename="../qml/options/InterfacePage.qml" line="460"/>
         <source>Term Expression Font</source>
         <translation>見出し語のフォント</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="437"/>
+        <location filename="../qml/options/InterfacePage.qml" line="469"/>
         <source>Select Term Expression Font</source>
         <translation>見出し語のフォントを選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="493"/>
-        <location filename="../qml/options/InterfacePage.qml" line="610"/>
-        <location filename="../qml/options/InterfacePage.qml" line="727"/>
-        <location filename="../qml/options/InterfacePage.qml" line="844"/>
-        <location filename="../qml/options/InterfacePage.qml" line="961"/>
-        <location filename="../qml/options/InterfacePage.qml" line="1078"/>
+        <location filename="../qml/options/InterfacePage.qml" line="525"/>
+        <location filename="../qml/options/InterfacePage.qml" line="642"/>
+        <location filename="../qml/options/InterfacePage.qml" line="759"/>
+        <location filename="../qml/options/InterfacePage.qml" line="876"/>
+        <location filename="../qml/options/InterfacePage.qml" line="993"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1110"/>
         <source>Size</source>
         <translation>大きさ</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="517"/>
-        <location filename="../qml/options/InterfacePage.qml" line="634"/>
-        <location filename="../qml/options/InterfacePage.qml" line="751"/>
-        <location filename="../qml/options/InterfacePage.qml" line="868"/>
-        <location filename="../qml/options/InterfacePage.qml" line="985"/>
-        <location filename="../qml/options/InterfacePage.qml" line="1102"/>
+        <location filename="../qml/options/InterfacePage.qml" line="549"/>
+        <location filename="../qml/options/InterfacePage.qml" line="666"/>
+        <location filename="../qml/options/InterfacePage.qml" line="783"/>
+        <location filename="../qml/options/InterfacePage.qml" line="900"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1017"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1134"/>
         <source>Color</source>
         <translation>色</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="530"/>
+        <location filename="../qml/options/InterfacePage.qml" line="562"/>
         <source>Select Term Expression Color</source>
         <translation>見出し語の色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="545"/>
+        <location filename="../qml/options/InterfacePage.qml" line="577"/>
         <source>Term Reading Font</source>
         <translation>読みのフォント</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="554"/>
+        <location filename="../qml/options/InterfacePage.qml" line="586"/>
         <source>Select Term Reading Font</source>
         <translation>読みのフォントを選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="647"/>
+        <location filename="../qml/options/InterfacePage.qml" line="679"/>
         <source>Select Term Reading Color</source>
         <translation>読みの色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="662"/>
+        <location filename="../qml/options/InterfacePage.qml" line="694"/>
         <source>Term Conjugation Explanation Font</source>
         <translation>活用の説明のフォント</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="671"/>
+        <location filename="../qml/options/InterfacePage.qml" line="703"/>
         <source>Select Term Conjugation Explanation Font</source>
         <translation>活用の説明のフォントを選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="764"/>
+        <location filename="../qml/options/InterfacePage.qml" line="796"/>
         <source>Select Term Conjugation Explanation Color</source>
         <translation>活用の説明の色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="779"/>
+        <location filename="../qml/options/InterfacePage.qml" line="811"/>
         <source>Tag Font</source>
         <translation>タグのフォント</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="788"/>
+        <location filename="../qml/options/InterfacePage.qml" line="820"/>
         <source>Select Tag Font</source>
         <translation>タグのフォントを選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="881"/>
+        <location filename="../qml/options/InterfacePage.qml" line="913"/>
         <source>Select Tag Color</source>
         <translation>タグの色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="896"/>
+        <location filename="../qml/options/InterfacePage.qml" line="928"/>
         <source>Glossary Font</source>
         <translation>語義のフォント</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="905"/>
+        <location filename="../qml/options/InterfacePage.qml" line="937"/>
         <source>Select Glossary Font</source>
         <translation>語義のフォントを選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="998"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1030"/>
         <source>Select Glossary Color</source>
         <translation>語義の色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1013"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1045"/>
         <source>Kanji Font</source>
         <translation>漢字のフォント</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1022"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1054"/>
         <source>Select Kanji Font</source>
         <translation>漢字のフォントを選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1115"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1147"/>
         <source>Select Kanji Color</source>
         <translation>漢字の色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1128"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1160"/>
         <source>Tag Colors</source>
         <translation>タグの色</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1138"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1170"/>
         <source>Name</source>
         <translation>名前</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1151"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1183"/>
         <source>Select Name Tag Color</source>
         <translation>名前タグの色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1166"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1198"/>
         <source>Expression</source>
         <translation>表現</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1179"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1211"/>
         <source>Select Expression Tag Color</source>
         <translation>表現タグの色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1194"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1226"/>
         <source>Popular</source>
         <translation>常用</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1207"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1239"/>
         <source>Select Popular Tag Color</source>
         <translation>常用タグの色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1222"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1254"/>
         <source>Frequent</source>
         <translation>頻出</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1235"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1267"/>
         <source>Select Frequent Tag Color</source>
         <translation>頻出タグの色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1250"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1282"/>
         <source>Archaism</source>
         <translation>古語</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1263"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1295"/>
         <source>Select Archaism Tag Color</source>
         <translation>古語タグの色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1278"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1310"/>
         <source>Dictionary</source>
         <translation>辞書</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1291"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1323"/>
         <source>Select Dictionary Tag Color</source>
         <translation>辞書タグの色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1306"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1338"/>
         <source>Frequency</source>
         <translation>頻度</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1319"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1351"/>
         <source>Select Frequency Tag Color</source>
         <translation>頻度タグの色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1334"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1366"/>
         <source>Part of speech</source>
         <translation>品詞</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1347"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1379"/>
         <source>Select Part of Speech Tag Color</source>
         <translation>品詞タグの色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1375"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1407"/>
         <source>Select Search Tag Color</source>
         <translation>検索タグの色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1390"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1422"/>
         <source>Pitch accent dictionary</source>
         <translation>アクセント辞書</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1403"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1435"/>
         <source>Select Pitch Accent Dictionary Tag Color</source>
         <translation>アクセント辞書タグの色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1418"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1450"/>
         <source>Other</source>
         <translation>その他</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1431"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1463"/>
         <source>Select Other Tag Color</source>
         <translation>その他のタグの色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1444"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1476"/>
         <source>Popup</source>
         <translation>ポップアップ</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1454"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1486"/>
         <source>Popup width</source>
         <translation>ポップアップの幅</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1474"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1506"/>
         <source>Popup height</source>
         <translation>ポップアップの高さ</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1494"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1526"/>
         <source>Background color (transparent for theme default)</source>
         <translation>背景色(透明にするとテーマの既定値)</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1507"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1539"/>
         <source>Select Popup Background Color</source>
         <translation>ポップアップの背景色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1520"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1552"/>
         <source>Subtitle List</source>
         <translation>字幕一覧</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1530"/>
-        <location filename="../qml/options/InterfacePage.qml" line="1843"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1562"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1875"/>
         <source>Open in a separate window</source>
         <translation>別のウィンドウで開く</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1547"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1579"/>
         <source>Show timestamps</source>
         <translation>時刻を表示</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1564"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1596"/>
         <source>Primary subtitle font</source>
         <translation>主字幕のフォント</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1573"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1605"/>
         <source>Select Subtitle List Primary Font</source>
         <translation>字幕一覧の主字幕のフォントを選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1629"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1661"/>
         <source>Secondary subtitle font</source>
         <translation>第 2 字幕のフォント</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1638"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1670"/>
         <source>Select Subtitle List Secondary Font</source>
         <translation>字幕一覧の第 2 字幕のフォントを選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1707"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1739"/>
         <source>Select Subtitle List Background Color</source>
         <translation>字幕一覧の背景色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1735"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1767"/>
         <source>Select Subtitle List Text Color</source>
         <translation>字幕一覧の文字色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1750"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1782"/>
         <source>Hover color</source>
         <translation>ホバー時の色</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1763"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1795"/>
         <source>Select Subtitle List Hover Color</source>
         <translation>字幕一覧のホバー時の色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1778"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1810"/>
         <source>Selection color</source>
         <translation>選択時の色</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1791"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1823"/>
         <source>Select Subtitle List Selection Color</source>
         <translation>字幕一覧の選択時の色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1806"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1838"/>
         <source>Hovered selection color</source>
         <translation>選択行のホバー時の色</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1819"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1851"/>
         <source>Select Subtitle List Hovered Selection Color</source>
         <translation>字幕一覧の選択行のホバー時の色を選択</translation>
     </message>
     <message>
-        <location filename="../qml/options/InterfacePage.qml" line="1833"/>
+        <location filename="../qml/options/InterfacePage.qml" line="1865"/>
         <source>Auxiliary Search</source>
         <translation>補助検索</translation>
     </message>
@@ -1902,42 +1918,42 @@
         <translation>白い熊 縁</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="286"/>
+        <location filename="../qml/Main.qml" line="263"/>
         <source>Search</source>
         <translation>検索</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="310"/>
+        <location filename="../qml/Main.qml" line="287"/>
         <source>Subtitle List</source>
         <translation>字幕一覧</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="350"/>
+        <location filename="../qml/Main.qml" line="327"/>
         <source>No Dictionaries Installed</source>
         <translation>辞書がインストールされていません</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="356"/>
+        <location filename="../qml/Main.qml" line="333"/>
         <source>&lt;p&gt;For searching to work, please install a dictionary.&lt;/p&gt;&lt;p&gt;Dictionaries can be found &lt;a href=&apos;https://yomitan.wiki/dictionaries/&apos;&gt;here&lt;/a&gt;.&lt;/p&gt;&lt;p&gt;To install a dictionary, go to %1.&lt;/p&gt;</source>
         <translation>&lt;p&gt;検索するには、辞書をインストールしてください。&lt;/p&gt;&lt;p&gt;辞書は&lt;a href=&apos;https://yomitan.wiki/dictionaries/&apos;&gt;こちら&lt;/a&gt;で入手できます。&lt;/p&gt;&lt;p&gt;辞書をインストールするには、%1 を開いてください。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="361"/>
+        <location filename="../qml/Main.qml" line="338"/>
         <source>白い熊 縁 → Preferences → Dictionary</source>
         <translation>白い熊 縁 → 環境設定 → 辞書</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="362"/>
+        <location filename="../qml/Main.qml" line="339"/>
         <source>Settings → Options → Dictionary</source>
         <translation>設定 → オプション → 辞書</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="383"/>
+        <location filename="../qml/Main.qml" line="360"/>
         <source>Auto Update</source>
         <translation>自動更新</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="386"/>
+        <location filename="../qml/Main.qml" line="363"/>
         <source>Do you want to check for updates on launch?
 
 This can be disabled at any time by going to %1.
@@ -1948,12 +1964,12 @@ This will check GitHub&apos;s API when 白い熊 縁 is launched.</source>
 有効にすると、白い熊 縁 の起動時に GitHub の API に問い合わせます。</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="391"/>
+        <location filename="../qml/Main.qml" line="368"/>
         <source>白い熊 縁 → Preferences → Application</source>
         <translation>白い熊 縁 → 環境設定 → アプリケーション</translation>
     </message>
     <message>
-        <location filename="../qml/Main.qml" line="392"/>
+        <location filename="../qml/Main.qml" line="369"/>
         <source>Settings → Options → Application</source>
         <translation>設定 → オプション → アプリケーション</translation>
     </message>
@@ -1969,12 +1985,12 @@ This will check GitHub&apos;s API when 白い熊 縁 is launched.</source>
 <context>
     <name>MpvController</name>
     <message>
-        <location filename="../player/mpvcontroller.cpp" line="132"/>
+        <location filename="../player/mpvcontroller.cpp" line="133"/>
         <source>Invalid command line arguments.</source>
         <translation>コマンドライン引数が正しくありません。</translation>
     </message>
     <message>
-        <location filename="../player/mpvcontroller.cpp" line="138"/>
+        <location filename="../player/mpvcontroller.cpp" line="139"/>
         <source>Maximum number of nested per-file arguments exceeded.</source>
         <translation>ファイルごとの引数の入れ子が上限を超えました。</translation>
     </message>
@@ -2136,55 +2152,55 @@ This will check GitHub&apos;s API when 白い熊 縁 is launched.</source>
         <translation>自動</translation>
     </message>
     <message>
-        <location filename="../qml/controls/Player.qml" line="298"/>
+        <location filename="../qml/controls/Player.qml" line="314"/>
         <source>Playing media</source>
         <translation>メディアを再生中</translation>
     </message>
     <message>
-        <location filename="../qml/controls/Player.qml" line="991"/>
+        <location filename="../qml/controls/Player.qml" line="1007"/>
         <source>Subtitle not saved</source>
         <translation>字幕を保存できませんでした</translation>
     </message>
     <message>
-        <location filename="../qml/controls/Player.qml" line="991"/>
+        <location filename="../qml/controls/Player.qml" line="1007"/>
         <source>Saving subtitle</source>
         <translation>字幕を保存中</translation>
     </message>
     <message>
-        <location filename="../qml/controls/Player.qml" line="1050"/>
-        <location filename="../qml/controls/Player.qml" line="1466"/>
+        <location filename="../qml/controls/Player.qml" line="1066"/>
+        <location filename="../qml/controls/Player.qml" line="1482"/>
         <source>OK</source>
         <translation>OK</translation>
     </message>
     <message>
-        <location filename="../qml/controls/Player.qml" line="1192"/>
+        <location filename="../qml/controls/Player.qml" line="1208"/>
         <source>The 日本語 track has changed</source>
         <translation>日本語トラックが変更されています</translation>
     </message>
     <message>
-        <location filename="../qml/controls/Player.qml" line="1195"/>
-        <location filename="../qml/controls/Player.qml" line="1343"/>
+        <location filename="../qml/controls/Player.qml" line="1211"/>
+        <location filename="../qml/controls/Player.qml" line="1359"/>
         <source>Correction mode</source>
         <translation>修正モード</translation>
     </message>
     <message>
-        <location filename="../qml/controls/Player.qml" line="1198"/>
-        <location filename="../qml/controls/Player.qml" line="1300"/>
+        <location filename="../qml/controls/Player.qml" line="1214"/>
+        <location filename="../qml/controls/Player.qml" line="1316"/>
         <source>Fix MKV</source>
         <translation>MKV を修正</translation>
     </message>
     <message>
-        <location filename="../qml/controls/Player.qml" line="1264"/>
+        <location filename="../qml/controls/Player.qml" line="1280"/>
         <source>%1 of %2 checked</source>
         <translation>%2 件中 %1 件を確認済み</translation>
     </message>
     <message>
-        <location filename="../qml/controls/Player.qml" line="1447"/>
+        <location filename="../qml/controls/Player.qml" line="1463"/>
         <source>Re-extract</source>
         <translation>再抽出</translation>
     </message>
     <message>
-        <location filename="../qml/controls/Player.qml" line="1455"/>
+        <location filename="../qml/controls/Player.qml" line="1471"/>
         <source>Abort</source>
         <translation>中止</translation>
     </message>
@@ -2889,27 +2905,27 @@ Re-extract replaces it with the film&apos;s current 日本語 track. Abort leave
         <translation>Anki ノートの追加エラー</translation>
     </message>
     <message>
-        <location filename="../qml/definition/TermEntry.qml" line="176"/>
+        <location filename="../qml/definition/TermEntry.qml" line="177"/>
         <source>Could Not Open Jami</source>
         <translation>Jami を開けませんでした</translation>
     </message>
     <message>
-        <location filename="../qml/definition/TermEntry.qml" line="177"/>
+        <location filename="../qml/definition/TermEntry.qml" line="178"/>
         <source>The jami command could not be started.</source>
         <translation>jami コマンドを起動できませんでした。</translation>
     </message>
     <message>
-        <location filename="../qml/definition/TermEntry.qml" line="369"/>
+        <location filename="../qml/definition/TermEntry.qml" line="370"/>
         <source>Could Not Open Anki</source>
         <translation>Anki を開けませんでした</translation>
     </message>
     <message>
-        <location filename="../qml/definition/TermEntry.qml" line="451"/>
+        <location filename="../qml/definition/TermEntry.qml" line="453"/>
         <source>Copy</source>
         <translation>コピー</translation>
     </message>
     <message>
-        <location filename="../qml/definition/TermEntry.qml" line="477"/>
+        <location filename="../qml/definition/TermEntry.qml" line="479"/>
         <source>Share via Jami</source>
         <translation>Jami で共有</translation>
     </message>
