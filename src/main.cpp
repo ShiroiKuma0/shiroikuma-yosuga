@@ -359,6 +359,9 @@ static Setting::Language localeToLanguage(const QLocale &locale) noexcept
         case QLocale::Korean:
             return Setting::Language::LanguageKorean;
 
+        case QLocale::Japanese:
+            return Setting::Language::LanguageJapanese;
+
         case QLocale::English:
         default:
             return Setting::Language::LanguageEnglish;
@@ -410,6 +413,10 @@ static void installTranslator(QTranslator &translator, const Context &context)
 
         case Setting::LanguageChineseTraditional:
             fileName = QStringLiteral("memento_zh_TW");
+            break;
+
+        case Setting::LanguageJapanese:
+            fileName = QStringLiteral("memento_ja");
             break;
 
         case Setting::LanguageSystem:

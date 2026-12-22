@@ -14,6 +14,7 @@ Release tags carry no `v`; from `2.0.2+032` on, the build counter is zero-padded
 
 - **The version names the upstream commit** — `<upstream version>+<date>.<HH-MM>.g<sha>+<NNN>`, e.g. `2.0.2+2026-07-14.04-21.g67ba6a9a+044`, in the package version, the file name and on the About page. The pin is the upstream commit the fork is rebased on (committer time, UTC); the counter restarts at `+000` whenever that commit changes.
 - **A build never overwrites an older package** — the build script stops when the `.deb` it would write exists already.
+- **Japanese interface** — the whole app is translated into Japanese (551 strings, upstream's and the fork's): Settings → Options → Application → “Interface language” has a new entry 日本語, and “System” picks it on a Japanese desktop. Upstream ships Korean and Chinese only.
 - This changelog moved from `CHANGELOG.md` to `CHANGELOG-shiroikuma.md`.
 
 ## 2.0.2+043 — 2026-11-03

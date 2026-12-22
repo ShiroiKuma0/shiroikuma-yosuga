@@ -87,6 +87,10 @@ Page {
                                     value: MementoSetting.LanguageEnglish
                                 }
                                 ListElement {
+                                    text: "日本語"
+                                    value: MementoSetting.LanguageJapanese
+                                }
+                                ListElement {
                                     text: "한국어 (MTL)"
                                     value: MementoSetting.LanguageKorean
                                 }

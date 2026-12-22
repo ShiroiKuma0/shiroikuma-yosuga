@@ -59,6 +59,7 @@ enum Language
     LanguageKorean = 2,
     LanguageChineseSimplified = 3,
     LanguageChineseTraditional = 4,
+    LanguageJapanese = 5, /* Fork */
 };
 Q_ENUM_NS(Language)
 
