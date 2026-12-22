@@ -8,7 +8,7 @@ delta since the previous fork release. Every release so far is built on the same
 that commit: `2.0.2+2026-07-14.04-21.g67ba6a9a+044`.
 Release tags carry no `v`; from `2.0.2+032` on, the build counter is zero-padded to three digits.
 
-## Unreleased
+## 2.0.2+2026-07-14.04-21.g67ba6a9a+044 — 2026-12-22
 
 ### 白い熊 縁
 

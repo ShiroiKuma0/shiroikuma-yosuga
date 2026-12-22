@@ -17,7 +17,7 @@ Grammar-aware subtitle search, Yomichan-style dictionary lookup and Kanji cards,
 creation through [AnkiConnect](https://ankiweb.net/shared/info/2055492159), full mpv
 configuration support — packaged for the desktop it actually runs on.
 
-**📥 Latest release: [`2.0.2+043`](https://github.com/ShiroiKuma0/shiroikuma-yosuga/releases/latest)** — [all releases & downloads »](https://github.com/ShiroiKuma0/shiroikuma-yosuga/releases)
+**📥 Latest release: [`2.0.2+2026-07-14.04-21.g67ba6a9a+044`](https://github.com/ShiroiKuma0/shiroikuma-yosuga/releases/latest)** — [all releases & downloads »](https://github.com/ShiroiKuma0/shiroikuma-yosuga/releases)
 
 </div>
 
@@ -101,6 +101,11 @@ remux. Quit any time and pick up where you left off. When every cue has been hea
 **Fix MKV** writes the corrections into the film's 日本語 track in one verified remux and
 clears the review files away. In normal play those files never steal the subtitle slot.
 
+A film dubbed twice works too: the tool keeps one track per dub (日本語 1, 日本語 2), each
+with its own review file, working copy and progress. Open a dub's review file, or the film —
+it takes the dub that is left to check, or the one that is playing — and the panel says
+which dub is on. In normal play the subtitle follows the audio track when the dub is switched.
+
 ---
 
 ## 🎨 Style every corner of the dictionary popup
@@ -134,6 +139,14 @@ last-window-closed quit never fires, and the process has to be `^C`-killed. And 
 console is silent: upstream forces the org.kde.breeze QML style, which floods four
 `SafeArea` TypeErrors per ComboBox on Qt 6.9.2 — the fork keeps the clean platform default
 (`QT_QUICK_CONTROLS_STYLE` still overrides).
+
+---
+
+## 🇯🇵 日本語の表示
+
+The whole interface in Japanese — every menu, option page and message, upstream's and the
+fork's. Options → Application → Interface language → 日本語; “System” picks it on a Japanese
+desktop.
 
 ---
 
