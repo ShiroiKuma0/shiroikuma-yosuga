@@ -162,6 +162,7 @@ target_link_libraries(
 )
 set(
     MEMENTO_TRANSLATION_TS_FILES
+    translations/memento_ja.ts
     translations/memento_ko.ts
     translations/memento_zh_CN.ts
     translations/memento_zh_TW.ts
