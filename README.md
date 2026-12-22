@@ -11,13 +11,13 @@ built-in MangaOCR subtitle scanning on a frozen frame with popup lookup, a nativ
 Debian `.deb` package, Qt 6.9.2 compatibility fixes the upstream app lacks, the first English
 track auto-selected as the second subtitle, a secondary subtitle that stays up as long as the
 primary one, right-click editing of subtitles saved back into the SRT or MKV, a correction mode that walks through Whisper review cues and fixes the MKV in one go, a fully stylable dictionary popup (fonts, colors, tag colors, background), one-click
-copy and Jami sharing of dictionary entries, clean application exit, a quiet launch, and the 白い熊 black-yellow identity.
+copy and Jami sharing of dictionary entries, a full Japanese interface, clean application exit, a quiet launch, and the 白い熊 black-yellow identity.
 
 Grammar-aware subtitle search, Yomichan-style dictionary lookup and Kanji cards, Anki card
 creation through [AnkiConnect](https://ankiweb.net/shared/info/2055492159), full mpv
 configuration support — packaged for the desktop it actually runs on.
 
-**📥 Latest release: [`2.0.2+2026-07-14.04-21.g67ba6a9a+044`](https://github.com/ShiroiKuma0/shiroikuma-yosuga/releases/latest)** — [all releases & downloads »](https://github.com/ShiroiKuma0/shiroikuma-yosuga/releases)
+**📥 Latest release: [`2.1.0+2026-11-21.06-29.g27b786b7+001`](https://github.com/ShiroiKuma0/shiroikuma-yosuga/releases/latest)** — [all releases & downloads »](https://github.com/ShiroiKuma0/shiroikuma-yosuga/releases)
 
 </div>
 
@@ -26,7 +26,7 @@ configuration support — packaged for the desktop it actually runs on.
 ## 📦 Native amd64 `.deb` for Tuxedo OS
 
 Upstream ships no Linux binary package. This fork builds a proper `shiroikuma-yosuga`
-`.deb` against the system Qt 6.9.2 and libmpv — runtime dependencies computed with
+`.deb` against the system Qt 6 and libmpv — runtime dependencies computed with
 `dpkg-shlibdeps` plus the QML modules the engine loads at runtime, so
 `sudo apt install ./shiroikuma-yosuga_<ver>_amd64.deb` just works. The binary installs as
 `/usr/bin/shiroikuma-yosuga`.
@@ -173,7 +173,7 @@ cd shiroikuma-yosuga
 _scripts/build-fork.sh   # → ~/tmp/shiroikuma-yosuga_<ver>_amd64.deb
 ```
 
-Toolchain: Qt 6.9+ (base, svg, declarative + private headers, tools), libmpv, json-c,
+Toolchain: Qt 6.10+ (base, svg, declarative + private headers, tools), libmpv, json-c,
 libzip, sqlite3, python3-dev, CMake + Ninja, dpkg-dev. QCoro and libmocr are fetched
 automatically by CMake at configure time.
 

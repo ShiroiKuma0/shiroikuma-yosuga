@@ -3,16 +3,16 @@
 This file carries the release history of **白い熊 縁** (shiroikuma-yosuga), 白い熊's fork of
 [Memento](https://github.com/ripose-jp/Memento). Upstream keeps no changelog of its own — its
 releases are listed at <https://github.com/ripose-jp/Memento/releases>. Every entry below is the
-delta since the previous fork release. Every release so far is built on the same upstream state,
+delta since the previous fork release. Every release up to `2.0.2+…+044` is built on the same upstream state,
 `master` at `67ba6a9a` (`v2.0.2-10`); from the first build after `2.0.2+043` on, the version names
 that commit: `2.0.2+2026-07-14.04-21.g67ba6a9a+044`.
 Release tags carry no `v`; from `2.0.2+032` on, the build counter is zero-padded to three digits.
 
-## Unreleased
+## 2.1.0+2026-11-21.06-29.g27b786b7+001 — 2026-12-22
 
 ### 白い熊 縁
 
-- **Rebased onto upstream Memento 2.1.0** (`27b786b7`, one commit past the `v2.1.0` release); the version is now `2.1.0+2026-11-21.06-29.g27b786b7+NNN` and the counter restarted at `+000`.
+- **Rebased onto upstream Memento 2.1.0** (`27b786b7`, one commit past the `v2.1.0` release); the version is now `2.1.0+2026-11-21.06-29.g27b786b7+NNN` and the counter restarted at `+000`. Build `+000` was not released; this release is `+001`.
 - Our patches ported to upstream's new structure: the recents fix and the late track-list refresh to the reworked player (`handle()`), the popup's entry-button icons to the new C++ audio-file model, the OCR click handling to the new mouse press/release forwarding, the clean exit beside the new fullscreen controller.
 - The new theme combo box gets the same `currentIndex = indexOfValue(...)` sync as the other option pages.
 - Japanese for upstream's new strings (the theme setting).
