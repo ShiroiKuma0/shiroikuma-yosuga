@@ -10,10 +10,76 @@ Dialog {
     modal: true
     standardButtons: Dialog.Ok
 
+    /* Fork: a pinned version is long; the dialog grows with its text, up to
+     * the window's width, and the text wraps beyond that */
+    width: Math.min(
+        parent ? parent.width - 40 : 600,
+        Math.max(implicitWidth, messageMetrics.implicitWidth + leftPadding + rightPadding)
+    )
+
     Label {
         id: messageLabel
+        width: root.availableWidth
         textFormat: Text.RichText
+        wrapMode: Text.Wrap
         onLinkActivated: (link) => Qt.openUrlExternally(link)
+    }
+
+    /* The unwrapped width of the message */
+    Label {
+        id: messageMetrics
+        visible: false
+        textFormat: Text.RichText
+        text: messageLabel.text
+    }
+
+    /**
+     * Fork: splits a fork version into what it is ordered by.
+     * Forms: <upstream>+<N> (2.0.2+043) and
+     * <upstream>+<date>.<HH-MM>.g<sha>+<N> (2.1.0+2026-11-21.06-29.g27b786b7+000).
+     * @param version The version or release tag.
+     * @return {upstream: [numbers], pin: "<date>.<HH-MM>" or "", counter: number}
+     */
+    function parseVersion(version) {
+        const parts = String(version).replace(/^v/, "").split("+");
+        const upstream = parts[0].split(".").map((n) => parseInt(n, 10) || 0);
+        let pin = "";
+        let counter = 0;
+        if (parts.length >= 3)
+        {
+            pin = parts[1].replace(/\.g[0-9a-f]+$/, "");
+            counter = parseInt(parts[2], 10) || 0;
+        }
+        else if (parts.length === 2)
+        {
+            counter = parseInt(parts[1], 10) || 0;
+        }
+        return {upstream: upstream, pin: pin, counter: counter};
+    }
+
+    /**
+     * Fork: orders two fork versions: by upstream version, then by the date
+     * of the pinned upstream commit, then by the build counter.
+     * @return A negative number if a is older than b, 0 if they are the
+     *         same, a positive number if a is newer.
+     */
+    function compareVersions(a, b) {
+        const va = parseVersion(a);
+        const vb = parseVersion(b);
+        const n = Math.max(va.upstream.length, vb.upstream.length);
+        for (let i = 0; i < n; ++i)
+        {
+            const d = (va.upstream[i] || 0) - (vb.upstream[i] || 0);
+            if (d !== 0)
+            {
+                return d;
+            }
+        }
+        if (va.pin !== vb.pin)
+        {
+            return va.pin < vb.pin ? -1 : 1;
+        }
+        return va.counter - vb.counter;
     }
 
     /**
@@ -60,9 +126,14 @@ Dialog {
                 return;
             }
 
-            // Fork releases are tagged <upstream version>+<build number> (no 'v');
-            // treat any release on the same upstream base version as current.
-            if (response.tag_name.split("+")[0] === Features.version)
+            // Fork: only a release that is really newer than the running build
+            // is offered (an installed build may be ahead of the latest release).
+            let running = Features.version;
+            if (Features.buildNumber.length > 0)
+            {
+                running += "+" + Features.buildNumber;
+            }
+            if (root.compareVersions(response.tag_name, running) <= 0)
             {
                 root.title = qsTr("Update to Date");
                 messageLabel.text = qsTr("<p>You're on the latest version.</p>");

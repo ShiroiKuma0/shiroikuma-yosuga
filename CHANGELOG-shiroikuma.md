@@ -8,6 +8,29 @@ delta since the previous fork release. Every release so far is built on the same
 that commit: `2.0.2+2026-07-14.04-21.g67ba6a9a+044`.
 Release tags carry no `v`; from `2.0.2+032` on, the build counter is zero-padded to three digits.
 
+## Unreleased
+
+### 白い熊 縁
+
+- **Rebased onto upstream Memento 2.1.0** (`27b786b7`, one commit past the `v2.1.0` release); the version is now `2.1.0+2026-11-21.06-29.g27b786b7+NNN` and the counter restarted at `+000`.
+- Our patches ported to upstream's new structure: the recents fix and the late track-list refresh to the reworked player (`handle()`), the popup's entry-button icons to the new C++ audio-file model, the OCR click handling to the new mouse press/release forwarding, the clean exit beside the new fullscreen controller.
+- The new theme combo box gets the same `currentIndex = indexOfValue(...)` sync as the other option pages.
+- Japanese for upstream's new strings (the theme setting).
+- **The update check compares whole versions** — upstream version, then the date of the pinned upstream commit, then the build counter — and offers a release only when it is really newer than the running build. Before, it only asked whether the release's upstream version was the same: a build ahead of the latest release was offered the older release as new, and a newer build on the same upstream version was never offered. The dialog now grows to fit a long pinned version, and wraps beyond the window's width.
+
+### Upstream Memento 67ba6a9a..27b786b7 (v2.1.0)
+
+- **Player rendering rebuilt on `QQuickRhiItem`** for all render paths: one common path on every platform, OpenGL on GNU/Linux as before; Direct3D 11 rendering on Windows; the Metal renderer reworked on macOS.
+- **Qt 6.10 is required** (plus the ShaderTools module on macOS).
+- **Audio sources moved from QML to C++** (`src/audio/`); fix for JSON audio sources breaking “Add to Anki”.
+- **Dark and light themes** can be set on Windows and macOS (GNU/Linux ignores the colour scheme, so the setting is hidden there).
+- **Fullscreen** handled by its own controller: leaving fullscreen restores a maximized window; loading a file no longer fullscreens the player on macOS.
+- **Custom OSCs** can use the app's mouse presses.
+- Player menu: subtitle file types fixed.
+- Definition list: an extra cache buffer removed, for performance.
+- All translations updated (Korean, Chinese).
+- Packaging and CI: Arch and Gentoo packages at v2.1.0, workflow actions updated, a Clang warning suppressed.
+
 ## 2.0.2+2026-07-14.04-21.g67ba6a9a+044 — 2026-12-22
 
 ### 白い熊 縁
