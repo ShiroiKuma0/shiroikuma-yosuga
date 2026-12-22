@@ -1264,6 +1264,17 @@ MpvPlayer {
                     font.bold: true
                 }
 
+                /* The dub being corrected, when the film holds the tool's
+                 * tracks for more than one */
+                Text {
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: reviewSession.dubLabel.length > 0
+                    text: reviewSession.dubLabel
+                    color: "#FFFF00"
+                    font.pixelSize: 16
+                    font.bold: true
+                }
+
                 Text {
                     anchors.verticalCenter: parent.verticalCenter
                     text: qsTr("%1 of %2 checked")

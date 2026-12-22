@@ -29,6 +29,7 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QMap>
 #include <QRegularExpression>
 #include <QSaveFile>
 #include <QStandardPaths>
@@ -46,6 +47,11 @@ namespace
 const QString REVIEW_SUFFIX = QStringLiteral(".possible-ja-CORRECTIONS-review.srt");
 const QString WORKING_SUFFIX = QStringLiteral(".ja-whisper-working.srt");
 const QString TOOL_TAG = QStringLiteral("tag_shiroikuma_subtitles");
+const QString DUB_TAG = QStringLiteral("tag_shiroikuma_subtitles_dub");
+
+/* The same two tags as mpv reports them in a track's metadata */
+const QString MPV_TOOL_TAG = QStringLiteral("SHIROIKUMA_SUBTITLES");
+const QString MPV_DUB_TAG = QStringLiteral("SHIROIKUMA_SUBTITLES_DUB");
 
 /* Seconds before a cue's start that next/previous land on, at most */
 constexpr double LEAD_IN = 0.25;
@@ -121,11 +127,166 @@ bool readFile(const QString &path, QByteArray &out)
     return true;
 }
 
-/* The film's video file for a review SRT: <base>.mkv, else any Matroska
- * file with that base name */
-QString filmForReview(const QString &review)
+bool isJapanese(const QString &lang)
 {
-    const QString base = review.left(review.size() - REVIEW_SUFFIX.size());
+    return lang == "ja" || lang == "jpn" || lang.startsWith("ja-");
+}
+
+/* The files of a dub after the first carry ".dubK" after the film's base
+ * name; those of dub 1 carry nothing */
+QString dubInfix(int dub)
+{
+    return dub > 1 ? QStringLiteral(".dub%1").arg(dub) : QString();
+}
+
+QString besideFilm(const QString &film, int dub, const QString &suffix)
+{
+    const QFileInfo info(film);
+    return info.absoluteDir().filePath(
+        info.completeBaseName() + dubInfix(dub) + suffix);
+}
+
+/* The dub a tagged track belongs to: its dub tag, 1 without one */
+int dubOfTag(const QString &value)
+{
+    bool ok = false;
+    const int dub = value.trimmed().toInt(&ok);
+    return ok && dub >= 1 ? dub : 1;
+}
+
+/* A track as mpv has it, with what the subtitles tool tagged it with */
+struct PlayerTrack
+{
+    int64_t id{-1};
+    QString type;
+    QString lang;
+    QString title;
+    QString externalFilename;
+    bool external{false};
+    bool selected{false};
+    int64_t mainSelection{-1};
+    bool tool{false};
+    int dub{1};
+};
+
+QList<PlayerTrack> playerTracks(mpv_handle *mpv)
+{
+    QList<PlayerTrack> tracks;
+    mpv_node node;
+    if (mpv_get_property(mpv, "track-list", MPV_FORMAT_NODE, &node) < 0)
+    {
+        return tracks;
+    }
+    if (node.format == MPV_FORMAT_NODE_ARRAY)
+    {
+        for (int i = 0; i < node.u.list->num; ++i)
+        {
+            const mpv_node &entry = node.u.list->values[i];
+            if (entry.format != MPV_FORMAT_NODE_MAP)
+            {
+                continue;
+            }
+            PlayerTrack t;
+            for (int n = 0; n < entry.u.list->num; ++n)
+            {
+                const QString key = QString::fromUtf8(entry.u.list->keys[n]);
+                const mpv_node &v = entry.u.list->values[n];
+                if (key == "id" && v.format == MPV_FORMAT_INT64)
+                {
+                    t.id = v.u.int64;
+                }
+                else if (key == "type" && v.format == MPV_FORMAT_STRING)
+                {
+                    t.type = QString::fromUtf8(v.u.string);
+                }
+                else if (key == "lang" && v.format == MPV_FORMAT_STRING)
+                {
+                    t.lang = QString::fromUtf8(v.u.string);
+                }
+                else if (key == "title" && v.format == MPV_FORMAT_STRING)
+                {
+                    t.title = QString::fromUtf8(v.u.string);
+                }
+                else if (key == "external-filename" && v.format == MPV_FORMAT_STRING)
+                {
+                    t.externalFilename = QString::fromUtf8(v.u.string);
+                }
+                else if (key == "external" && v.format == MPV_FORMAT_FLAG)
+                {
+                    t.external = v.u.flag;
+                }
+                else if (key == "selected" && v.format == MPV_FORMAT_FLAG)
+                {
+                    t.selected = v.u.flag;
+                }
+                else if (key == "main-selection" && v.format == MPV_FORMAT_INT64)
+                {
+                    t.mainSelection = v.u.int64;
+                }
+                else if (key == "metadata" && v.format == MPV_FORMAT_NODE_MAP)
+                {
+                    for (int m = 0; m < v.u.list->num; ++m)
+                    {
+                        const QString tag = QString::fromUtf8(v.u.list->keys[m]);
+                        const mpv_node &value = v.u.list->values[m];
+                        if (tag.compare(MPV_TOOL_TAG, Qt::CaseInsensitive) == 0)
+                        {
+                            t.tool = true;
+                        }
+                        else if (tag.compare(MPV_DUB_TAG, Qt::CaseInsensitive) == 0 &&
+                                 value.format == MPV_FORMAT_STRING)
+                        {
+                            t.dub = dubOfTag(QString::fromUtf8(value.u.string));
+                        }
+                    }
+                }
+            }
+            tracks << t;
+        }
+    }
+    mpv_free_node_contents(&node);
+    return tracks;
+}
+
+/* The dub that is playing: the place of the selected audio track among the
+ * film's own Japanese audio tracks, counted from 1; 0 when the selected
+ * audio track is not Japanese (or there is none) */
+int playingDub(const QList<PlayerTrack> &tracks)
+{
+    int place = 0;
+    for (const PlayerTrack &t : tracks)
+    {
+        if (t.type != "audio" || t.external || !isJapanese(t.lang))
+        {
+            continue;
+        }
+        ++place;
+        if (t.selected)
+        {
+            return place;
+        }
+    }
+    return 0;
+}
+
+/* The audio track of a dub, -1 if the film has none at that place */
+int64_t audioForDub(const QList<PlayerTrack> &tracks, int dub)
+{
+    int place = 0;
+    for (const PlayerTrack &t : tracks)
+    {
+        if (t.type == "audio" && !t.external && isJapanese(t.lang) && ++place == dub)
+        {
+            return t.id;
+        }
+    }
+    return -1;
+}
+
+/* The film's video file for a base path: <base>.mkv, else any Matroska
+ * file with that base name */
+QString filmForBase(const QString &base)
+{
     if (QFileInfo(base + ".mkv").isFile())
     {
         return base + ".mkv";
@@ -142,6 +303,47 @@ QString filmForReview(const QString &review)
         }
     }
     return {};
+}
+
+/* The film and the dub a review SRT belongs to. A review named
+ * <film>.dubK.possible-… is that of dub K, provided the film exists */
+QString filmForReview(const QString &review, int &dub)
+{
+    static const QRegularExpression dubRe{"\\.dub([1-9][0-9]*)$"};
+    const QString base = review.left(review.size() - REVIEW_SUFFIX.size());
+    dub = 1;
+    const QRegularExpressionMatch m = dubRe.match(base);
+    if (m.hasMatch() && m.captured(1).toInt() > 1)
+    {
+        const QString film = filmForBase(base.left(m.capturedStart()));
+        if (!film.isEmpty())
+        {
+            dub = m.captured(1).toInt();
+            return film;
+        }
+    }
+    return filmForBase(base);
+}
+
+/* True if a review SRT of any dub lies beside the film */
+bool anyReviewBeside(const QString &film)
+{
+    static const QRegularExpression dubRe{"^\\.dub[1-9][0-9]*$"};
+    const QFileInfo info(film);
+    const QString base = info.completeBaseName();
+    for (const QString &name : info.absoluteDir().entryList(QDir::Files))
+    {
+        if (name.startsWith(base) && name.endsWith(REVIEW_SUFFIX))
+        {
+            const QString middle = name.mid(
+                base.size(), name.size() - base.size() - REVIEW_SUFFIX.size());
+            if (middle.isEmpty() || dubRe.match(middle).hasMatch())
+            {
+                return true;
+            }
+        }
+    }
+    return false;
 }
 
 /* sub-skip's own minimum interval, to put back after the mode */
@@ -207,7 +409,11 @@ void ReviewSession::setPlayer(MpvPlayer *player)
         );
         connect(
             m_player, &MpvPlayer::fileLoaded,
-            this, &ReviewSession::dropCorrectionFiles
+            this, &ReviewSession::handlePlayerLoaded
+        );
+        connect(
+            m_player->state(), &MpvState::aidChanged,
+            this, &ReviewSession::followDub
         );
     }
     emit playerChanged();
@@ -222,6 +428,14 @@ int ReviewSession::current() const noexcept { return m_current; }
 int ReviewSession::checkedCount() const noexcept { return m_checked.size(); }
 const QString &ReviewSession::filmPath() const noexcept { return m_film; }
 const QString &ReviewSession::workingPath() const noexcept { return m_working; }
+
+QString ReviewSession::dubLabel() const
+{
+    /* The name the subtitles tool gives the track once a film holds its
+     * tracks for more than one dub */
+    return m_several || m_dub > 1 ?
+        QStringLiteral("日本語 %1").arg(m_dub) : QString();
+}
 
 bool ReviewSession::allChecked() const noexcept
 {
@@ -241,7 +455,8 @@ QString ReviewSession::statePath() const
 {
     return QDir(QStandardPaths::writableLocation(QStandardPaths::GenericDataLocation))
         .filePath("shiroikuma-yosuga/review/" +
-                  QFileInfo(m_film).completeBaseName() + ".json");
+                  QFileInfo(m_film).completeBaseName() + dubInfix(m_dub) +
+                  ".json");
 }
 
 void ReviewSession::setBusy(bool busy, const QString &stage, double progress)
@@ -300,28 +515,38 @@ void ReviewSession::start(const QString &path)
     }
 
     const QString absolute = QFileInfo(path).absoluteFilePath();
+    m_awaitAudio = false;
+    m_audioKnown = false;
+    m_audioDub = 0;
+    m_several = false;
     if (absolute.endsWith(REVIEW_SUFFIX))
     {
-        m_review = absolute;
-        m_film = filmForReview(absolute);
+        /* A review SRT names its dub itself */
+        int dub = 1;
+        m_film = filmForReview(absolute, dub);
         if (m_film.isEmpty())
         {
             emit failed(tr("There is no film beside %1.")
                 .arg(QFileInfo(absolute).fileName()));
             return;
         }
+        m_requestedDub = dub;
+        m_dub = dub;
     }
     else
     {
+        /* A film: the dub is settled once its tracks are known */
         m_film = absolute;
-        const QFileInfo info(absolute);
-        m_review = info.absoluteDir().filePath(info.completeBaseName() + REVIEW_SUFFIX);
+        m_requestedDub = 0;
+        m_dub = 1;
     }
     const QFileInfo filmInfo(m_film);
-    m_working = filmInfo.absoluteDir().filePath(filmInfo.completeBaseName() + WORKING_SUFFIX);
+    m_review = besideFilm(m_film, m_dub, REVIEW_SUFFIX);
+    m_working = besideFilm(m_film, m_dub, WORKING_SUFFIX);
     emit filesChanged();
 
-    if (!QFileInfo(m_review).isFile())
+    if (m_requestedDub > 0 ?
+            !QFileInfo(m_review).isFile() : !anyReviewBeside(m_film))
     {
         /* Nothing to review: just play the film */
         emit loadRequested(m_film);
@@ -351,9 +576,10 @@ void ReviewSession::abort()
 void ReviewSession::prepare(bool forceReextract)
 {
     const QString film = m_film;
-    const QString review = m_review;
-    const QString working = m_working;
-    const QString statePath = this->statePath();
+    const int requestedDub = m_requestedDub;
+    const bool audioKnown = m_audioKnown;
+    const int audioDub = m_audioDub;
+    const QString stateDir = QFileInfo(statePath()).absolutePath();
     const QString filmName = QFileInfo(film).fileName();
 
     setBusy(true, tr("Reading the 日本語 track from %1…").arg(filmName), -1);
@@ -373,21 +599,14 @@ void ReviewSession::prepare(bool forceReextract)
         Prepared r;
         QString &error = r.message;
 
-        QByteArray reviewData;
-        if (!readFile(review, reviewData))
-        {
-            error = tr("Cannot read %1.").arg(QFileInfo(review).fileName());
-            return r;
-        }
-        r.cues = parseSrt(reviewData);
-
-        /* The one subtitles-tool track */
+        /* The subtitles tool's tracks: one per dub */
         QByteArray json;
         if (!MkvTools::runTool("mkvmerge", {"-J", film}, &json, error))
         {
             return r;
         }
-        QList<int64_t> toolTracks;
+        QMap<int, int64_t> toolTracks;
+        int tagged = 0;
         for (const QJsonValue &v :
                 QJsonDocument::fromJson(json).object()["tracks"].toArray())
         {
@@ -400,19 +619,114 @@ void ReviewSession::prepare(bool forceReextract)
                 (lang == "jpn" || ietf == "ja" || ietf.startsWith("ja-")) &&
                 p.contains(TOOL_TAG))
             {
-                toolTracks << t["id"].toInteger();
+                const int dub = p.contains(DUB_TAG) ?
+                    dubOfTag(p[DUB_TAG].toVariant().toString()) : 1;
+                ++tagged;
+                if (toolTracks.contains(dub))
+                {
+                    error = tr("%1 has more than one track tagged "
+                               "SHIROIKUMA_SUBTITLES for dub %2; correction mode "
+                               "cannot tell them apart.").arg(filmName).arg(dub);
+                    return r;
+                }
+                toolTracks.insert(dub, t["id"].toInteger());
             }
         }
-        if (toolTracks.size() != 1)
+        if (toolTracks.isEmpty())
         {
-            error = toolTracks.isEmpty() ?
+            error =
                 tr("%1 has no track from the subtitles tool (a Japanese SubRip "
                    "track tagged SHIROIKUMA_SUBTITLES), so there is nothing to "
-                   "correct.").arg(filmName) :
-                tr("%1 has %2 tracks tagged SHIROIKUMA_SUBTITLES; correction "
-                   "mode needs exactly one.").arg(filmName).arg(toolTracks.size());
+                   "correct.").arg(filmName);
             return r;
         }
+        r.several = tagged > 1;
+
+        /* Which dub */
+        int dub = requestedDub;
+        if (dub > 0)
+        {
+            /* Named by the review SRT, or settled earlier */
+            if (!toolTracks.contains(dub))
+            {
+                error = tr("%1 has no track from the subtitles tool for dub %2.")
+                    .arg(filmName).arg(dub);
+                return r;
+            }
+        }
+        else if (toolTracks.size() == 1)
+        {
+            dub = toolTracks.firstKey();
+        }
+        else
+        {
+            QList<int> withReview;
+            for (auto it = toolTracks.cbegin(); it != toolTracks.cend(); ++it)
+            {
+                if (QFileInfo(besideFilm(film, it.key(), REVIEW_SUFFIX)).isFile())
+                {
+                    withReview << it.key();
+                }
+            }
+            if (withReview.isEmpty())
+            {
+                r.justPlay = true;
+                return r;
+            }
+            if (withReview.size() == 1)
+            {
+                /* Only one dub is left to correct */
+                dub = withReview.first();
+            }
+            else if (!audioKnown)
+            {
+                /* The audio track that plays decides; the film is loaded
+                 * first to learn which one that is */
+                r.needAudio = true;
+                return r;
+            }
+            else
+            {
+                dub = toolTracks.contains(audioDub) ? audioDub : 1;
+                if (!toolTracks.contains(dub))
+                {
+                    error = tr("%1 holds the subtitles tool's tracks for several "
+                               "dubs, but none for the audio track that is playing "
+                               "and none for dub 1. Open the review SRT of the dub "
+                               "to correct instead.").arg(filmName);
+                    return r;
+                }
+                if (!withReview.contains(dub))
+                {
+                    error = tr("There is no review SRT for dub %1 of %2. Open the "
+                               "review SRT of the dub to correct instead.")
+                        .arg(dub).arg(filmName);
+                    return r;
+                }
+            }
+        }
+        r.dub = dub;
+        r.review = besideFilm(film, dub, REVIEW_SUFFIX);
+        r.working = besideFilm(film, dub, WORKING_SUFFIX);
+        const QString review = r.review;
+        const QString working = r.working;
+        const QString statePath = QDir(stateDir).filePath(
+            QFileInfo(film).completeBaseName() + dubInfix(dub) + ".json");
+        const int64_t trackId = toolTracks.value(dub);
+
+        QByteArray reviewData;
+        if (!QFileInfo(review).isFile() && requestedDub == 0)
+        {
+            /* The film's one tool track has nothing to review */
+            r.justPlay = true;
+            return r;
+        }
+        if (!readFile(review, reviewData))
+        {
+            error = tr("Cannot read %1.").arg(QFileInfo(review).fileName());
+            return r;
+        }
+        r.cues = parseSrt(reviewData);
 
         /* What was recorded last time */
         QString stateSha;
@@ -438,7 +752,7 @@ void ReviewSession::prepare(bool forceReextract)
         const QString extracted = tempDir.filePath("track.srt");
         if (!MkvTools::runTool(
                 "mkvextract",
-                {film, "tracks", QString("%1:%2").arg(toolTracks.first()).arg(extracted)},
+                {film, "tracks", QString("%1:%2").arg(trackId).arg(extracted)},
                 nullptr, error, progress))
         {
             return r;
@@ -509,6 +823,40 @@ void ReviewSession::handlePrepared(const Prepared &result)
 {
     setBusy(false);
 
+    if (result.needAudio)
+    {
+        /* Several dubs wait for correction: load the film, and take the
+         * dub of the audio track that plays (handlePlayerLoaded) */
+        m_awaitAudio = true;
+        emit loadRequested(m_film);
+        return;
+    }
+    if (m_audioKnown)
+    {
+        /* The film was loaded paused only to learn its audio track */
+        m_audioKnown = false;
+        if (m_player)
+        {
+            mpv_set_property_string(m_player->handle(), "pause", "no");
+        }
+    }
+    if (result.justPlay)
+    {
+        emit loadRequested(m_film);
+        return;
+    }
+    if (result.dub > 0)
+    {
+        /* From here on the session is bound to this dub: its track, its
+         * review SRT and a working copy and state file of its own */
+        m_dub = result.dub;
+        m_requestedDub = result.dub;
+        m_several = result.several;
+        m_review = result.review;
+        m_working = result.working;
+        emit filesChanged();
+    }
+
     if (result.needsConfirm)
     {
         emit confirmRequested(result.message);
@@ -558,6 +906,7 @@ void ReviewSession::saveState() const
         {"film", m_film},
         {"review", m_review},
         {"working", m_working},
+        {"dub", m_dub},
         {"sha256", m_sha256},
         {"count", static_cast<int>(m_cues.size())},
         {"checked", checkedArray},
@@ -627,6 +976,17 @@ void ReviewSession::handleFileLoaded(const QString &path)
         return;
     }
 
+    /* With several dubs in the film, the audio is the dub being corrected */
+    if (m_several)
+    {
+        const QList<PlayerTrack> tracks = playerTracks(m_player->handle());
+        const int64_t aid = audioForDub(tracks, m_dub);
+        if (aid >= 0 && playingDub(tracks) != m_dub)
+        {
+            m_player->controller()->setAid(aid);
+        }
+    }
+
     /* The working copy is the primary subtitle */
     int64_t workingId = -1;
     for (const MpvTrack *t : m_player->state()->subtitleTracks())
@@ -663,6 +1023,26 @@ void ReviewSession::handleFileLoaded(const QString &path)
     goTo(first);
 }
 
+void ReviewSession::handlePlayerLoaded()
+{
+    if (m_awaitAudio)
+    {
+        /* The film was loaded to learn which dub plays; correction mode
+         * starts for that one */
+        m_awaitAudio = false;
+        if (m_player && !m_busy && !m_active)
+        {
+            mpv_set_property_string(m_player->handle(), "pause", "yes");
+            m_audioDub = playingDub(playerTracks(m_player->handle()));
+            m_audioKnown = true;
+            prepare(false);
+            return;
+        }
+    }
+    dropCorrectionFiles();
+    followDub();
+}
+
 void ReviewSession::dropCorrectionFiles()
 {
     /* Correction mode adds its working copy itself, and never the review
@@ -673,30 +1053,52 @@ void ReviewSession::dropCorrectionFiles()
         return;
     }
     mpv_handle *mpv = m_player->handle();
+    const QList<PlayerTrack> tracks = playerTracks(mpv);
+    const int dub = playingDub(tracks);
+
+    /* The track to fall back on: the subtitles tool's track of the dub that
+     * plays, else that of dub 1, else one titled 日本語, else the first
+     * Japanese one */
+    auto rank = [dub] (const PlayerTrack &t) {
+        if (t.tool && dub > 0 && t.dub == dub)
+        {
+            return 4;
+        }
+        if (t.tool && t.dub == 1)
+        {
+            return 3;
+        }
+        if (t.title == "日本語")
+        {
+            return 2;
+        }
+        return 1;
+    };
 
     QList<int64_t> drop;
     bool primaryDropped = false;
-    const MpvTrack *japanese = nullptr;
-    for (const MpvTrack *t : m_player->state()->subtitleTracks())
+    const PlayerTrack *japanese = nullptr;
+    for (const PlayerTrack &t : tracks)
     {
-        const QString name = t->externalFilename();
-        if (t->external() &&
-            (name.endsWith(REVIEW_SUFFIX) || name.endsWith(WORKING_SUFFIX)))
+        if (t.type != "sub")
         {
-            drop << t->id();
-            if (t->selected() && t->mainSelection() == 0)
+            continue;
+        }
+        if (t.external &&
+            (t.externalFilename.endsWith(REVIEW_SUFFIX) ||
+             t.externalFilename.endsWith(WORKING_SUFFIX)))
+        {
+            drop << t.id;
+            if (t.selected && t.mainSelection == 0)
             {
                 primaryDropped = true;
             }
             continue;
         }
-        const QString lang = t->language();
-        if (!t->external() &&
-            (lang == "ja" || lang == "jpn" || lang.startsWith("ja-")) &&
-            (japanese == nullptr ||
-             (japanese->title() != "日本語" && t->title() == "日本語")))
+        if (!t.external && isJapanese(t.lang) &&
+            (japanese == nullptr || rank(t) > rank(*japanese)))
         {
-            japanese = t;
+            japanese = &t;
         }
     }
     if (drop.isEmpty())
@@ -706,7 +1108,7 @@ void ReviewSession::dropCorrectionFiles()
 
     if (primaryDropped)
     {
-        int64_t sid = japanese ? japanese->id() : 0;
+        int64_t sid = japanese ? japanese->id : 0;
         if (sid > 0)
         {
             mpv_set_property(mpv, "sid", MPV_FORMAT_INT64, &sid);
@@ -722,6 +1124,54 @@ void ReviewSession::dropCorrectionFiles()
         const char *args[]{"sub-remove", idStr.constData(), nullptr};
         mpv_command(mpv, args);
     }
+}
+
+void ReviewSession::followDub()
+{
+    /* Normal play of a film that holds the subtitles tool's tracks for
+     * several dubs: when the primary subtitle is one of them, it is the one
+     * of the dub that plays. Any other subtitle choice is left alone. */
+    if (m_active || m_busy || m_awaitAudio || !m_player)
+    {
+        return;
+    }
+    mpv_handle *mpv = m_player->handle();
+    const QList<PlayerTrack> tracks = playerTracks(mpv);
+    const int dub = playingDub(tracks);
+    if (dub == 0)
+    {
+        return;
+    }
+
+    const PlayerTrack *primary = nullptr;
+    const PlayerTrack *wanted = nullptr;
+    int toolTracks = 0;
+    for (const PlayerTrack &t : tracks)
+    {
+        if (t.type != "sub" || t.external)
+        {
+            continue;
+        }
+        if (t.selected && t.mainSelection == 0)
+        {
+            primary = &t;
+        }
+        if (t.tool && isJapanese(t.lang))
+        {
+            ++toolTracks;
+            if (t.dub == dub && wanted == nullptr)
+            {
+                wanted = &t;
+            }
+        }
+    }
+    if (toolTracks < 2 || primary == nullptr || !primary->tool ||
+        wanted == nullptr || primary->id == wanted->id)
+    {
+        return;
+    }
+    int64_t sid = wanted->id;
+    mpv_set_property(mpv, "sid", MPV_FORMAT_INT64, &sid);
 }
 
 void ReviewSession::next()
@@ -889,11 +1339,17 @@ void ReviewSession::fixMkv()
             handleFixFinished(-1, QProcess::CrashExit);
         }
     });
-    m_fix->start(program, {
-        "fix-mkv", m_film, m_working,
-        "--review", m_review,
-        "--expect-sha256", m_sha256,
-    });
+    QStringList args{"fix-mkv"};
+    if (m_several || m_dub > 1)
+    {
+        /* Needed once the film has more than one tagged track; a film with
+         * one track of dub 1 is fixed as before */
+        args << "--dub" << QString::number(m_dub);
+    }
+    args << m_film << m_working
+         << "--review" << m_review
+         << "--expect-sha256" << m_sha256;
+    m_fix->start(program, args);
 }
 
 void ReviewSession::handleFixOutput()
@@ -983,7 +1439,8 @@ void ReviewSession::handleFixFinished(int exitCode, QProcess::ExitStatus status)
             reason = tr("The subtitles tool rejected its arguments.");
             break;
         case 3:
-            reason = tr("The film has no tagged 日本語 track, or more than one.");
+            reason = tr("The film has no tagged 日本語 track for this dub, or "
+                        "several of them and no dub was named.");
             break;
         case 4:
             reason = tr("The working copy is not valid UTF-8 SubRip, or it failed the lint check.");

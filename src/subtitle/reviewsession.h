@@ -34,7 +34,7 @@
  * Fork: correction mode. Works through the review cues the subtitles tool
  * leaves beside a film (`<film>.possible-ja-CORRECTIONS-review.srt`).
  *
- * The film's tool track (the one jpn SubRip track tagged
+ * The film's tool track (the jpn SubRip track tagged
  * SHIROIKUMA_SUBTITLES) is extracted to `<film>.ja-whisper-working.srt`,
  * which becomes the primary subtitle, so every edit is an instant rewrite
  * of that file. The review SRT is only parsed: its cues give where to go
@@ -42,6 +42,16 @@
  * been reached, Fix MKV closes the film and runs
  * `subtitles fix-mkv FILM WORKING --review REVIEW --expect-sha256 HEX`,
  * which writes the working copy back into the film and deletes both SRTs.
+ *
+ * A film may hold one tool track per dub of Japanese (subtitles 2.7.0): a
+ * track's dub is its SHIROIKUMA_SUBTITLES_DUB tag, 1 without one, and it is
+ * the place of that dub's audio track among the Japanese audio tracks. A
+ * session is bound to one dub: the one a review SRT names
+ * (`<film>.dubK.possible-…`), or for a film the one dub that has a review
+ * SRT, or else the dub of the audio track that plays. The files of a dub
+ * after the first carry `.dubK` after the film's base name (review SRT,
+ * working copy, state file), and fix-mkv is run with `--dub K`. In normal
+ * play the tool track that is the primary subtitle follows the playing dub.
  *
  * The resume state (checked cues, the SHA-256 of the track as extracted)
  * lives in ~/.local/share/shiroikuma-yosuga/review/<film basename>.json.
@@ -70,6 +80,10 @@ class ReviewSession : public QObject
     Q_PROPERTY(QString filmPath READ filmPath NOTIFY filesChanged)
     Q_PROPERTY(QString workingPath READ workingPath NOTIFY filesChanged)
 
+    /* "日本語 K" while the film holds tool tracks for several dubs, or the
+     * session is on a dub after the first; empty otherwise */
+    Q_PROPERTY(QString dubLabel READ dubLabel NOTIFY filesChanged)
+
 public:
     struct Cue
     {
@@ -95,6 +109,7 @@ public:
     [[nodiscard]] QString note() const;
     [[nodiscard]] const QString &filmPath() const noexcept;
     [[nodiscard]] const QString &workingPath() const noexcept;
+    [[nodiscard]] QString dubLabel() const;
 
     /**
      * @brief Takes over loading if the command line asks for correction
@@ -180,6 +195,17 @@ private:
         QList<Cue> cues;
         QString sha256;
         QSet<int> checked;
+
+        /* The dub the session is bound to, 0 while undecided */
+        int dub{0};
+        /* The film has more than one tagged track */
+        bool several{false};
+        QString review;
+        QString working;
+        /* Several dubs have a review SRT: the playing audio track decides */
+        bool needAudio{false};
+        /* Nothing to review: play the film normally */
+        bool justPlay{false};
     };
 
     void prepare(bool forceReextract);
@@ -188,7 +214,9 @@ private:
     void setActive(bool active);
     void saveState() const;
     void handlePosition(double position);
+    void handlePlayerLoaded();
     void dropCorrectionFiles();
+    void followDub();
     void enterPlayerMode();
     void leavePlayerMode();
     void handleFixOutput();
@@ -211,6 +239,17 @@ private:
     QString m_review;
     QString m_working;
     QString m_sha256;
+
+    /* The dub the session works on, and the one asked for (0: not yet
+     * settled, the film was opened rather than a review SRT) */
+    int m_dub{1};
+    int m_requestedDub{0};
+    bool m_several{false};
+
+    /* The film is being loaded only to learn which dub plays */
+    bool m_awaitAudio{false};
+    bool m_audioKnown{false};
+    int m_audioDub{0};
 
     QList<Cue> m_cues;
     QSet<int> m_checked;
